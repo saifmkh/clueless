@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17130f">
 <meta name="description" content="A one-phone party game: everyone knows the word except one player.">
-<title>Lost in the Tosheh</title>
+<title>Clueless</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
 <style>
 :root{--bg:#17130f;--panel:#241e18;--line:#43382c;--ink:#f8eeda;--dim:#bfae94;--red:#d3283c;--gold:#f3b93a;--green:#62b57c;--card:#fbf1dc}
@@ -170,7 +170,7 @@ function startRound(){
 function cardFor(i){
   if(R.imps.includes(i)){
     if(R.alt)return {it:R.alt,t:R.alt.w,s:'Don\'t give it away'};
-    return {it:{p:R.lost},t:'You\'re the imposter!',s:S.hint?'Category: '+R.it.c:'Listen closely and play along'};
+    return {it:{p:R.lost},t:'You\'re the clueless one!',s:S.hint?'Category: '+R.it.c:'Listen closely and play along'};
   }
   return {it:R.it,t:R.it.w,s:R.alt||!S.hint?'Don\'t give it away':'Category: '+R.it.c};
 }
@@ -204,7 +204,7 @@ home(){
   if(S.imp>maxImp())S.imp=maxImp();
   const cat=(k,n,e)=>`<button data-a="cat" data-k="${k}" aria-pressed="${S.cats.includes(k)}" class="${S.cats.includes(k)?'on':''}">${e} ${n}</button>`;
   const D={classic:'Everyone sees the same picture and word. The imposter knows they\'re the imposter.',undercover:'The imposter gets a similar word, and isn\'t told.'};
-  return `<div><h1>Lost in the Tosheh 🕵️</h1><p class="dim">Everyone knows the word except one. Catch them before they figure it out.</p></div>
+  return `<div><h1>Clueless 🕵️</h1><p class="dim">Everyone knows the word except one. Catch them before they figure it out.</p></div>
   <section><h3>Players (${S.players.length})</h3>
   <form id="addp" class="row nowrap"><input type="text" id="pn" maxlength="18" placeholder="Player name" aria-label="Player name" dir="auto" autocomplete="off" enterkeyhint="done"><button class="on">Add</button></form>
   <div class="row" style="margin-top:10px">${S.players.map((p,i)=>`<span class="chip"><bdi>${esc(p.n)}</bdi>${p.s?` <span class="gold">${p.s}</span>`:''}<button data-a="rmp" data-v="${i}" aria-label="Remove ${esc(p.n)}">✕</button></span>`).join('')}</div>
@@ -237,7 +237,7 @@ result(){
   const list=`<div class="box">${S.players.map((p,i)=>`<div class="score"><span><bdi>${esc(p.n)}</bdi> voted for</span><span>${name(R.votes[i])}</span></div>`).join('')}</div>`;
   if(R.chaos)return `<div class="c pop"><div class="em">🤯</div><h2>Chaos round: you were all imposters!</h2><p class="dim">There was no word at all. One point each for the acting.</p></div>${list}<div class="grow"></div><button class="main" data-a="fin">See scores</button>`;
   const who=R.imps.map(name).join(' & ');
-  return `<div class="c pop"><div class="em">${R.caught?'🚨':'😏'}</div><h2>${R.acc===null?'It\'s a tie, nobody gets caught!':R.caught?`Caught! ${name(R.acc)} was lost in the tosheh`:`${name(R.acc)} is innocent!`}</h2>${R.caught&&R.imps.length<2?'':`<p>${R.imps.length>1?'Imposters':'Imposter'}: <b class="gold">${who}</b></p>`}</div>${list}<div class="grow"></div>
+  return `<div class="c pop"><div class="em">${R.caught?'🚨':'😏'}</div><h2>${R.acc===null?'It\'s a tie, nobody gets caught!':R.caught?`Caught! ${name(R.acc)} was the clueless one`:`${name(R.acc)} is innocent!`}</h2>${R.caught&&R.imps.length<2?'':`<p>${R.imps.length>1?'Imposters':'Imposter'}: <b class="gold">${who}</b></p>`}</div>${list}<div class="grow"></div>
   ${R.caught?`<button class="main" data-a="guess">Last chance for ${name(R.acc)}</button>`:'<button class="main" data-a="fin">What was the word?</button>'}`},
 guess(){return `<h2 class="c">${name(R.acc)}, what was the word?</h2><p class="dim c">${R.alt?`Your word was <bdi>${esc(R.alt.w)}</bdi>. What did the others have?`:'Guess right and you get a point.'}</p>
   <div class="grid">${R.opts.map((o,i)=>`<button class="pick" data-a="ans" data-v="${i}">${pic(o)}<span>${esc(o.w)}</span></button>`).join('')}</div>`},
