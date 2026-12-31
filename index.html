@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17130f">
-<meta name="description" content="لعبة جماعية على تلفون واحد: الكل بعرف الكلمة إلا واحد ضايع بالطوشة.">
-<title>ضايع بالطوشة</title>
+<meta name="description" content="A one-phone party game: everyone knows the word except one player.">
+<title>Lost in the Tosheh</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
 <style>
 :root{--bg:#17130f;--panel:#241e18;--line:#43382c;--ink:#f8eeda;--dim:#bfae94;--red:#d3283c;--gold:#f3b93a;--green:#62b57c;--card:#fbf1dc}
@@ -13,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",system-ui,sans-serif;min-height:100dvh}
 .band{height:14px;background:conic-gradient(var(--red) 25%,var(--card) 0 50%,var(--red) 0 75%,var(--card) 0) 0 0/14px 14px}
 #app{max-width:520px;margin:auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;min-height:calc(100dvh - 14px)}
-h1{font-size:38px;line-height:1.2;margin:4px 0 0;font-weight:900}
+h1{font-size:min(8vw,36px);line-height:1.2;margin:4px 0 0;font-weight:900}
 h2{font-size:27px;line-height:1.3;margin:0;font-weight:800}
 h3{font-size:18px;margin:0 0 8px;color:var(--gold)}
 p{margin:0}.dim{color:var(--dim)}.small{font-size:15px}.c{text-align:center}.grow{flex:1}
@@ -43,7 +43,7 @@ input[type=text]{flex:1;min-width:0;width:100%;min-height:50px;border-radius:14p
 .time{font-size:62px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;direction:ltr}
 .box{background:var(--panel);border-radius:18px;padding:16px}
 .score{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-.score span:first-child{overflow-wrap:anywhere}
+.score>:first-child{overflow-wrap:anywhere}
 .good{color:var(--green)}.gold{color:var(--gold)}
 .err{color:#ff98a2;min-height:1.4em}
 details p{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold)}
@@ -89,13 +89,13 @@ qatayef:svg(el(50,74,45,14,'#cfd6d8')+[[30,60],[68,60],[49,46]].map(p=>pa(`M${p[
 
 /* الكلمات: [الكلمة، الصورة، مجموعة الكلمات المتشابهة] */
 const CATS={
-food:{n:'أكل وشرب',e:'🍽️',w:[['منسف','@mansaf','rice'],['مقلوبة','@maqluba','rice'],['ورق دوالي','🍃','rice'],['كنافة','@kunafa','sweet'],['قطايف','@qatayef','sweet'],['بوظة','🍦','sweet'],['حمص','@hummus','bf'],['فلافل','🧆','bf'],['قلاية بندورة','🍳','bf'],['زيت وزعتر','🫒','bf'],['شاورما','🌯','fast'],['همبرغر','🍔','fast'],['مناقيش','🫓','dough'],['بيتزا','🍕','dough'],['كعك بسمسم','🥯','dough'],['قهوة سادة','@dallah','drink'],['شاي بنعنع','🍵','drink'],['ليمون ونعنع','🍋','drink'],['بطيخ','🍉','fruit'],['تين','🟣','fruit'],['مشاوي','🍢','grill'],['سمك مقلي','🐟','grill']]},
-place:{n:'أماكن',e:'📍',w:[['البتراء','@petra','old'],['جرش','🏺','old'],['المدرج الروماني','@theatre','old'],['جبل القلعة','🏛️','old'],['وادي رم','@rum','trip'],['البحر الميت','@deadsea','sea'],['العقبة','🤿','sea'],['مزرعة بمسبح','🏊','sea'],['شارع الرينبو','🌈','town'],['وسط البلد','🏙️','town'],['المطار','✈️','go'],['مجمع الباصات','🚌','go'],['المول','🛍️','fun'],['السينما','🎬','fun'],['الجامعة','🎓','edu'],['المدرسة','🏫','edu'],['صالة أفراح','💒','ev'],['الاستاد','🏟️','ev'],['الجيم','🏋️','self'],['صالون الحلاقة','💈','self'],['البنك','🏦','svc'],['محطة البنزين','⛽','svc'],['المستشفى','🏥','svc']]},
-nineties:{n:'جيل التسعينات',e:'📼',w:[['شريط كاسيت','📼','tape'],['ديسكيت','💾','tape'],['سي دي','💿','tape'],['أتاري','🕹️','game'],['بلاي ستيشن','🎮','game'],['نوكيا أبو الحية','📱','phone'],['تلفون أرضي','☎️','phone'],['بيجر','📟','phone'],['تلفزيون قديم','📺','tv'],['ستلايت','📡','tv'],['راديو','📻','tv'],['كاميرا فيلم','📷','tv'],['طيارة ورق','🪁','toy'],['يويو','🪀','toy'],['قلول','🔵','toy'],['بسكليت','🚲','toy'],['كابتن ماجد','⚽','school'],['جرس المدرسة','🔔','school'],['شنطة المدرسة','🎒','school'],['شهادة العلامات','📜','school'],['مصاصة','🍭','snack'],['علكة','🍬','snack'],['شيبس','🥔','snack']]},
-life:{n:'حياتنا اليومية',e:'🏠',w:[['صوبة','@soba','heat'],['مكيّف','❄️','heat'],['سيارة الغاز','@gas','car'],['تكسي','🚕','car'],['دوار','🔄','road'],['إشارة ضوئية','🚦','road'],['صراف آلي','🏧','money'],['محفظة','👛','money'],['اجتماع زووم','💻','work'],['جروب الواتساب','💬','work'],['المنبّه','⏰','work'],['غسالة','🧺','home'],['مكنسة','🧹','home'],['كنباية','🛋️','home'],['مفتاح البيت','🔑','home'],['أرجيلة','@argileh','sit'],['ورق شدة','🃏','sit'],['طاولة زهر','🎲','sit'],['شماغ','@shmagh','wear'],['بدلة رسمية','👔','wear'],['مظلة','☂️','wear'],['رخصة سواقة','🪪','money']]},
-people:{n:'ناس ومهن',e:'🧑',w:[['عريس','🤵','wed'],['عروس','👰','wed'],['مصوّر أعراس','📸','wed'],['مغني','🎤','wed'],['المدير','👨‍💼','boss'],['معلم مدرسة','👨‍🏫','boss'],['دكتور أسنان','🦷','med'],['طبيب','🩺','med'],['طيار','👨‍✈️','drive'],['شوفير تكسي','🚖','drive'],['شرطي سير','👮','drive'],['شيف','👨‍🍳','hand'],['ميكانيكي','👨‍🔧','hand'],['مزارع','👨‍🌾','hand'],['بيبي','👶','fam'],['الحماة','👵','fam'],['مدرّب جيم','💪','boss']]}
+food:{n:'Food & drink',e:'🍽️',w:[['منسف','@mansaf','rice'],['مقلوبة','@maqluba','rice'],['ورق دوالي','🍃','rice'],['كنافة','@kunafa','sweet'],['قطايف','@qatayef','sweet'],['بوظة','🍦','sweet'],['حمص','@hummus','bf'],['فلافل','🧆','bf'],['قلاية بندورة','🍳','bf'],['زيت وزعتر','🫒','bf'],['شاورما','🌯','fast'],['همبرغر','🍔','fast'],['مناقيش','🫓','dough'],['بيتزا','🍕','dough'],['كعك بسمسم','🥯','dough'],['قهوة سادة','@dallah','drink'],['شاي بنعنع','🍵','drink'],['ليمون ونعنع','🍋','drink'],['بطيخ','🍉','fruit'],['تين','🟣','fruit'],['مشاوي','🍢','grill'],['سمك مقلي','🐟','grill']]},
+place:{n:'Places',e:'📍',w:[['البتراء','@petra','old'],['جرش','🏺','old'],['المدرج الروماني','@theatre','old'],['جبل القلعة','🏛️','old'],['وادي رم','@rum','trip'],['البحر الميت','@deadsea','sea'],['العقبة','🤿','sea'],['مزرعة بمسبح','🏊','sea'],['شارع الرينبو','🌈','town'],['وسط البلد','🏙️','town'],['المطار','✈️','go'],['مجمع الباصات','🚌','go'],['المول','🛍️','fun'],['السينما','🎬','fun'],['الجامعة','🎓','edu'],['المدرسة','🏫','edu'],['صالة أفراح','💒','ev'],['الاستاد','🏟️','ev'],['الجيم','🏋️','self'],['صالون الحلاقة','💈','self'],['البنك','🏦','svc'],['محطة البنزين','⛽','svc'],['المستشفى','🏥','svc']]},
+nineties:{n:'90s kids',e:'📼',w:[['شريط كاسيت','📼','tape'],['ديسكيت','💾','tape'],['سي دي','💿','tape'],['أتاري','🕹️','game'],['بلاي ستيشن','🎮','game'],['نوكيا أبو الحية','📱','phone'],['تلفون أرضي','☎️','phone'],['بيجر','📟','phone'],['تلفزيون قديم','📺','tv'],['ستلايت','📡','tv'],['راديو','📻','tv'],['كاميرا فيلم','📷','tv'],['طيارة ورق','🪁','toy'],['يويو','🪀','toy'],['قلول','🔵','toy'],['بسكليت','🚲','toy'],['كابتن ماجد','⚽','school'],['جرس المدرسة','🔔','school'],['شنطة المدرسة','🎒','school'],['شهادة العلامات','📜','school'],['مصاصة','🍭','snack'],['علكة','🍬','snack'],['شيبس','🥔','snack']]},
+life:{n:'Daily life',e:'🏠',w:[['صوبة','@soba','heat'],['مكيّف','❄️','heat'],['سيارة الغاز','@gas','car'],['تكسي','🚕','car'],['دوار','🔄','road'],['إشارة ضوئية','🚦','road'],['صراف آلي','🏧','money'],['محفظة','👛','money'],['اجتماع زووم','💻','work'],['جروب الواتساب','💬','work'],['المنبّه','⏰','work'],['غسالة','🧺','home'],['مكنسة','🧹','home'],['كنباية','🛋️','home'],['مفتاح البيت','🔑','home'],['أرجيلة','@argileh','sit'],['ورق شدة','🃏','sit'],['طاولة زهر','🎲','sit'],['شماغ','@shmagh','wear'],['بدلة رسمية','👔','wear'],['مظلة','☂️','wear'],['رخصة سواقة','🪪','money']]},
+people:{n:'People & jobs',e:'🧑',w:[['عريس','🤵','wed'],['عروس','👰','wed'],['مصوّر أعراس','📸','wed'],['مغني','🎤','wed'],['المدير','👨‍💼','boss'],['معلم مدرسة','👨‍🏫','boss'],['دكتور أسنان','🦷','med'],['طبيب','🩺','med'],['طيار','👨‍✈️','drive'],['شوفير تكسي','🚖','drive'],['شرطي سير','👮','drive'],['شيف','👨‍🍳','hand'],['ميكانيكي','👨‍🔧','hand'],['مزارع','👨‍🌾','hand'],['بيبي','👶','fam'],['الحماة','👵','fam'],['مدرّب جيم','💪','boss']]}
 };
-/* مشاهد طور الصور: [الاسم، لون السما، لون الأرض، [ايموجي، س، ص، حجم]...] */
+/* مشاهد [الاسم، لون السما، لون الأرض، [ايموجي، س، ص، حجم]...] */
 const SCENES=[
 ['عرس','#5a2a5c','#8b4a7d',['✨',14,24,15],['💡',84,24,14],['🤵',38,66,32],['👰',64,66,32],['🎂',86,86,20],['🥁',14,86,20],['💃',14,56,20],['🕺',88,56,20]],
 ['غدا الجمعة عند الأهل','#f2d6a4','#b5793f',['👵',16,48,24],['👴',84,48,24],['🧔',38,42,22],['👩',62,42,22],['🍗',36,78,20],['🍚',52,80,24],['🥗',70,80,18],['👶',90,84,16]],
@@ -114,6 +114,8 @@ const SCENES=[
 ['اجتماع شغل ممل','#cfd8dc','#7b8a92',['📊',50,26,30],['👨‍💼',18,48,24],['🥱',36,76,22],['😴',60,76,22],['📱',84,78,18],['☕',14,86,14]],
 ['تصليح السيارة عالطريق','#f3c58d','#6d6a66',['🚗',36,66,38],['💨',14,42,20],['👨‍🔧',72,62,30],['🔧',88,86,16],['☀️',84,20,20],['📞',56,30,16]]
 ];
+const SG=['party','gather','gather','road','out','sit','out','gather','sit','road','out','party','party','out','sit','road'];
+CATS.scenes={n:'Scenes',e:'🖼️',w:SCENES.map((s,i)=>[s[0],'',SG[i],s])};
 const QS=['وين ممكن تلاقيه أو تكون فيه؟','بتستعمله أو بتروحله كل يوم؟','إذا أبوك شافه، شو بحكي؟','بناسب الصيف ولا الشتا؟','بكلّف كثير؟','شو أول ريحة أو صوت بتتذكره معه؟','بتوخذ صورة معه عالستوري؟','بتقدر تعيش أسبوع بدونه؟','مين أكثر واحد بالقعدة بحبه؟','بذكّرك بالطفولة؟','بصير لحالك ولا لازم جماعة؟','لو كان طعم، حلو ولا مالح؟'];
 const DARES=['احكي زي مذيع أخبار لحد ما تخلص الجولة الجاية.','غنّي مقطع من أغنية أعراس بصوت عالي.','قلّد واحد من القعدة والباقي يحزر مين.','اعمل للكل شاي أو جيبلهم مي.','احكي أكثر موقف محرج صار معك بالمدرسة.','ارقص دبكة 20 ثانية بدون موسيقى.','امدح كل واحد بالقعدة بجملة، وبدون مزح.','احكي بصوت سيارة الغاز وبيع إشي من الغرفة.','خلّي اللي عيمينك يختارلك صورة شخصية لبكرا.','اعمل مكالمة وهمية مع مديرك وقدّم استقالتك.','سكّر عيونك واحزر مين لمس كتفك.','علّق على اللي بصير حواليك زي معلق كورة لمدة دقيقة.','احكي نكتة. إذا ما حدا ضحك، احكي وحدة ثانية.','ممنوع تحكي كلمة "لا" لآخر الجولة الجاية.'];
 const LOST=['🕵️','🤡','👽','🥸','🙈','🐸'];
@@ -127,6 +129,8 @@ const KEY='tosheh1';
 const S={players:[],cats:Object.keys(CATS),mode:'classic',imp:1,mins:4,chaos:false,dares:true,hint:true,custom:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+if(S.mode==='picture')S.mode='classic';
+if(!S.v){if(!S.cats.includes('scenes'))S.cats.push('scenes');S.v=2}
 let R=null,view='home',msg='',tick=null,held=false,pendingPhoto='';
 const used=new Set();
 
@@ -139,15 +143,14 @@ function pic(it){
 }
 document.addEventListener('error',e=>{const f=e.target.dataset&&e.target.dataset.fb;if(f)e.target.parentNode.innerHTML=f[0]==='@'?ART[f.slice(1)]:`<span class="em">${f}</span>`},true);
 
-const words=k=>k==='custom'?S.custom.map(c=>({w:c.w,img:c.img,p:'💬',g:'',c:'جماعتنا'})):CATS[k].w.map(a=>({w:a[0],p:a[1],g:a[2],c:CATS[k].n}));
-const scenes=()=>SCENES.map(s=>({w:s[0],scene:s,c:'مواقف وأماكن'}));
+const words=k=>k==='custom'?S.custom.map(c=>({w:c.w,img:c.img,p:'💬',g:'',c:'Our group'})):CATS[k].w.map(a=>({w:a[0],p:a[1],g:a[2],scene:a[3],c:CATS[k].n}));
 const activeCats=()=>S.cats.filter(k=>k==='custom'?S.custom.length:CATS[k]);
 const maxImp=()=>Math.max(1,Math.min(3,Math.floor((S.players.length-1)/2)));
 
 function startRound(){
-  let pool=S.mode==='picture'?scenes():activeCats().flatMap(words);
+  let pool=activeCats().flatMap(words);
   if(S.mode==='undercover')pool=pool.filter(x=>x.g&&pool.some(y=>y.c===x.c&&y.g===x.g&&y.w!==x.w));
-  if(!pool.length){msg=S.mode==='undercover'?'طور الكلمة القريبة بده فئة جاهزة، مش بس كلمات جماعتكم.':'اختار فئة وحدة على الأقل.';view='home';return draw()}
+  if(!pool.length){msg=S.mode==='undercover'?'Similar word mode needs a built-in category, not only your own words.':'Pick at least one category.';view='home';return draw()}
   let fresh=pool.filter(x=>!used.has(x.w));
   if(!fresh.length){pool.forEach(x=>used.delete(x.w));fresh=pool}
   const it=pick(fresh);used.add(it.w);
@@ -156,7 +159,7 @@ function startRound(){
   const imps=chaos?ids:shuf(ids).slice(0,Math.min(S.imp,maxImp()));
   let alt=null;
   if(S.mode==='undercover')alt=pick(pool.filter(y=>y.c===it.c&&y.g===it.g&&y.w!==it.w));
-  const all=S.mode==='picture'?scenes():[...words(Object.keys(CATS).find(k=>CATS[k].n===it.c)||'custom'),...shuf(Object.keys(CATS).flatMap(words))];
+  const all=[...words(Object.keys(CATS).find(k=>CATS[k].n===it.c)||'custom'),...shuf(Object.keys(CATS).flatMap(words))];
   const others=[];
   if(alt)others.push(alt);
   const same=shuf(all.filter(x=>x.c===it.c)),rest=all.filter(x=>x.c!==it.c);
@@ -166,10 +169,10 @@ function startRound(){
 }
 function cardFor(i){
   if(R.imps.includes(i)){
-    if(R.alt)return {it:R.alt,t:R.alt.w,s:'لا تفضح الكلمة'};
-    return {it:{p:R.lost},t:'إنت الضايع بالطوشة!',s:S.hint?'الفئة: '+R.it.c:'اسمع منيح ومثّل إنك فاهم'};
+    if(R.alt)return {it:R.alt,t:R.alt.w,s:'Don\'t give it away'};
+    return {it:{p:R.lost},t:'You\'re the imposter!',s:S.hint?'Category: '+R.it.c:'Listen closely and play along'};
   }
-  return {it:R.it,t:R.it.scene?'احفظ الصورة':R.it.w,s:R.alt||!S.hint?'لا تفضح الكلمة':'الفئة: '+R.it.c};
+  return {it:R.it,t:R.it.w,s:R.alt||!S.hint?'Don\'t give it away':'Category: '+R.it.c};
 }
 function finish(){
   const c={};R.votes.forEach(v=>c[v]=(c[v]||0)+1);
@@ -190,60 +193,60 @@ function endRound(){
   R.dare=pick(DARES);save();view='end';
 }
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.3,.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=740;g.gain.value=.15;o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.18)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
-function clock(){const t=document.getElementById('time');if(!t)return;const s=Math.max(0,Math.ceil((R.end-Date.now())/1000));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(tick);tick=null;beep();document.getElementById('tmsg').textContent='خلص الوقت! صوّتوا.'}}
-const name=i=>esc(S.players[i].n);
+function clock(){const t=document.getElementById('time');if(!t)return;const s=Math.max(0,Math.ceil((R.end-Date.now())/1000));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(tick);tick=null;beep();document.getElementById('tmsg').textContent='Time\'s up! Vote now.'}}
+const name=i=>`<bdi>${esc(S.players[i].n)}</bdi>`;
 const seg=(k,v,t)=>`<button data-a="set" data-k="${k}" data-v="${v}" aria-pressed="${S[k]==v}" class="${S[k]==v?'on':''}">${t}</button>`;
 const tog=(k,t)=>`<button data-a="tog" data-k="${k}" aria-pressed="${!!S[k]}" class="${S[k]?'on':''}">${S[k]?'✓ ':''}${t}</button>`;
-const quit='<button class="ghost" data-a="home">إنهاء الجولة والرجوع للبداية</button>';
+const quit='<button class="ghost" data-a="home">End round and go back</button>';
 
 const V={
 home(){
   if(S.imp>maxImp())S.imp=maxImp();
   const cat=(k,n,e)=>`<button data-a="cat" data-k="${k}" aria-pressed="${S.cats.includes(k)}" class="${S.cats.includes(k)?'on':''}">${e} ${n}</button>`;
-  const D={classic:'الكل بشوف الكلمة، والضايع بعرف إنه ضايع.',picture:'الكل بشوف مشهد بدون اسم، والضايع ما بشوف إشي.',undercover:'الضايع بوخذ كلمة قريبة، وما حدا بعرف إنه هو.'};
-  return `<div><h1>ضايع بالطوشة 🕵️</h1><p class="dim">الكل بعرف السالفة إلا واحد. اكشفوه قبل ما يكشفكم.</p></div>
-  <section><h3>مين بلعب؟ (${S.players.length})</h3>
-  <form id="addp" class="row nowrap"><input type="text" id="pn" maxlength="18" placeholder="اسم اللاعب" aria-label="اسم اللاعب" autocomplete="off" enterkeyhint="done"><button class="on">ضيف</button></form>
-  <div class="row" style="margin-top:10px">${S.players.map((p,i)=>`<span class="chip">${esc(p.n)}${p.s?` <span class="gold">${p.s}</span>`:''}<button data-a="rmp" data-v="${i}" aria-label="احذف ${esc(p.n)}">✕</button></span>`).join('')}</div>
-  ${S.players.some(p=>p.s)?'<button class="ghost small" data-a="zero">صفّر النقاط</button>':''}</section>
-  <section><h3>الطور</h3><div class="row">${seg('mode','classic','كلمة')}${seg('mode','picture','صورة')}${seg('mode','undercover','كلمة قريبة')}</div><p class="dim small" style="margin-top:8px">${D[S.mode]}</p></section>
-  ${S.mode==='picture'?'':`<section><h3>الفئات</h3><div class="row">${Object.keys(CATS).map(k=>cat(k,CATS[k].n,CATS[k].e)).join('')}${S.custom.length?cat('custom','جماعتنا ('+S.custom.length+')','❤️'):''}</div><button class="ghost small" data-a="custom">ضيف كلمات وصور جماعتكم</button></section>`}
-  <section><h3>كم ضايع؟</h3><div class="row">${[1,2,3].filter(x=>x<=maxImp()).map(x=>seg('imp',x,x)).join('')}</div></section>
-  <section><h3>الوقت (دقايق)</h3><div class="row">${[2,3,4,5,7].map(x=>seg('mins',x,x)).join('')}</div></section>
-  <section><h3>إضافات</h3><div class="row">${tog('hint','الضايع بشوف الفئة')}${tog('dares','أحكام للخسران')}${S.mode==='undercover'?'':tog('chaos','جولة الفوضى')}</div>${S.chaos&&S.mode!=='undercover'?'<p class="dim small" style="margin-top:8px">نادراً، الكل بطلع ضايع!</p>':''}</section>
-  <details><summary>كيف بنلعب؟</summary><p>مرّروا التلفون، وكل واحد بشوف بطاقته لحاله.</p><p>اسألوا بعض أسئلة عن السالفة بدون ما تفضحوها.</p><p>بعدها صوّتوا. إذا انكشف الضايع، إله فرصة يحزر السالفة.</p><p>النقاط: 1 لكل واحد كشف ضايع، 2 للضايع اللي ما انكشف، و1 للضايع إذا انكشف وحزر.</p></details>
+  const D={classic:'Everyone sees the same picture and word. The imposter knows they\'re the imposter.',undercover:'The imposter gets a similar word, and isn\'t told.'};
+  return `<div><h1>Lost in the Tosheh 🕵️</h1><p class="dim">Everyone knows the word except one. Catch them before they figure it out.</p></div>
+  <section><h3>Players (${S.players.length})</h3>
+  <form id="addp" class="row nowrap"><input type="text" id="pn" maxlength="18" placeholder="Player name" aria-label="Player name" dir="auto" autocomplete="off" enterkeyhint="done"><button class="on">Add</button></form>
+  <div class="row" style="margin-top:10px">${S.players.map((p,i)=>`<span class="chip"><bdi>${esc(p.n)}</bdi>${p.s?` <span class="gold">${p.s}</span>`:''}<button data-a="rmp" data-v="${i}" aria-label="Remove ${esc(p.n)}">✕</button></span>`).join('')}</div>
+  ${S.players.some(p=>p.s)?'<button class="ghost small" data-a="zero">Reset scores</button>':''}</section>
+  <section><h3>Mode</h3><div class="row">${seg('mode','classic','Word')}${seg('mode','undercover','Similar word')}</div><p class="dim small" style="margin-top:8px">${D[S.mode]}</p></section>
+  <section><h3>Categories</h3><div class="row">${Object.keys(CATS).map(k=>cat(k,CATS[k].n,CATS[k].e)).join('')}${S.custom.length?cat('custom','Our group ('+S.custom.length+')','❤️'):''}</div><button class="ghost small" data-a="custom">Add your own words and photos</button></section>
+  <section><h3>Imposters</h3><div class="row">${[1,2,3].filter(x=>x<=maxImp()).map(x=>seg('imp',x,x)).join('')}</div></section>
+  <section><h3>Time (minutes)</h3><div class="row">${[2,3,4,5,7].map(x=>seg('mins',x,x)).join('')}</div></section>
+  <section><h3>Extras</h3><div class="row">${tog('hint','Imposter sees category')}${tog('dares','Dares')}${S.mode==='undercover'?'':tog('chaos','Chaos round')}</div>${S.chaos&&S.mode!=='undercover'?'<p class="dim small" style="margin-top:8px">Once in a while, everyone is the imposter!</p>':''}</section>
+  <details><summary>How to play</summary><p>Pass the phone around. Each player looks at their own card in private.</p><p>Ask each other questions about the word without giving it away.</p><p>Then vote. A caught imposter gets one chance to guess the word.</p><p>Points: 1 for voting for an imposter, 2 for an imposter who isn't caught, 1 for a caught imposter who guesses right.</p></details>
   <div class="grow"></div><p class="err c" role="alert">${msg}</p>
-  <button class="main" data-a="start" ${S.players.length<3?'disabled':''}>${S.players.length<3?'لازم 3 لاعبين على الأقل':'يلا نبلّش'}</button>`},
-custom(){return `<h2>كلمات جماعتكم</h2><p class="dim">الكلمات والصور بتضل على هالتلفون بس، وما بتنرفع على الإنترنت.</p>
-  <form id="addc" class="row"><input type="text" id="cw" maxlength="30" placeholder="مثلاً: سيارة أحمد القديمة" aria-label="الكلمة" autocomplete="off">
-  <label class="file"><input type="file" id="cf" accept="image/*"><span id="cfl">${pendingPhoto?'✓ الصورة جاهزة':'📷 صورة (اختياري)'}</span></label><button class="on">ضيف</button></form>
+  <button class="main" data-a="start" ${S.players.length<3?'disabled':''}>${S.players.length<3?'Add at least 3 players':'Yalla, start'}</button>`},
+custom(){return `<h2>Your group's words</h2><p class="dim">Words and photos stay on this phone. They are never uploaded.</p>
+  <form id="addc" class="row"><input type="text" id="cw" maxlength="30" placeholder="e.g. Ahmad's old car" aria-label="Word" dir="auto" autocomplete="off">
+  <label class="file"><input type="file" id="cf" accept="image/*"><span id="cfl">${pendingPhoto?'✓ Photo ready':'📷 Photo (optional)'}</span></label><button class="on">Add</button></form>
   <p class="err" role="alert">${msg}</p>
-  <div class="grid">${S.custom.map((c,i)=>`<div class="pick" style="border-radius:14px">${pic({w:c.w,img:c.img,p:'💬'})}<span>${esc(c.w)}</span><button data-a="rmc" data-v="${i}" style="color:var(--ink)">احذف</button></div>`).join('')}</div>
-  <div class="grow"></div><button class="main" data-a="home">تمام، ارجع</button>`},
-reveal(){const last=R.i===S.players.length-1;return `<p class="dim c">لاعب ${R.i+1} من ${S.players.length}</p><h2 class="c">أعطوا التلفون لـ ${name(R.i)}</h2>
-  <div id="card" class="card back hold"><span>بطاقة ${name(R.i)}</span></div>
-  <button class="main hold" id="hold">اضغط مطوّل لتشوف</button>
-  <button data-a="nextp" id="np" ${R.seen?'':'disabled'}>${last?'الكل شاف، يلا نبلّش':'شفتها، مرّر التلفون'}</button><div class="grow"></div>${quit}`},
-play(){const n=S.players.length,o=R.order,t=R.turn;return `<div class="c"><div class="time" id="time" role="timer"></div><p id="tmsg" class="gold" role="status"></p><button data-a="plus">+ دقيقة</button></div>
-  <div class="box c pop">${t<n?`<p class="dim">سؤال ${t+1} من ${n}</p><h2><span class="gold">${name(o[t])}</span> اسأل <span class="gold">${name(o[(t+1)%n])}</span></h2>`:'<h2>أسئلة حرّة: أي حدا بسأل أي حدا</h2>'}<p class="dim small" style="margin-top:12px">محتار؟ اسأل: ${R.q}</p></div>
-  <button data-a="turn">السؤال اللي بعده</button><div class="grow"></div><button class="main" data-a="vote">جاهزين نصوّت</button>${quit}`},
-vote(){const i=R.votes.length;return `<p class="dim c">صوت ${i+1} من ${S.players.length}</p><h2 class="c">${name(i)}، مين الضايع؟</h2><p class="dim c">صوّت لحالك، وبعدها مرّر التلفون.</p>
+  <div class="grid">${S.custom.map((c,i)=>`<div class="pick" style="border-radius:14px">${pic({w:c.w,img:c.img,p:'💬'})}<span>${esc(c.w)}</span><button data-a="rmc" data-v="${i}" style="color:var(--ink)">Remove</button></div>`).join('')}</div>
+  <div class="grow"></div><button class="main" data-a="home">Done</button>`},
+reveal(){const last=R.i===S.players.length-1;return `<p class="dim c">Player ${R.i+1} of ${S.players.length}</p><h2 class="c">Pass the phone to ${name(R.i)}</h2>
+  <div id="card" class="card back hold"><span>${name(R.i)}'s card</span></div>
+  <button class="main hold" id="hold">Hold to see your card</button>
+  <button data-a="nextp" id="np" ${R.seen?'':'disabled'}>${last?'Everyone\'s ready, start':'Got it, pass the phone'}</button><div class="grow"></div>${quit}`},
+play(){const n=S.players.length,o=R.order,t=R.turn;return `<div class="c"><div class="time" id="time" role="timer"></div><p id="tmsg" class="gold" role="status"></p><button data-a="plus">+1 minute</button></div>
+  <div class="box c pop">${t<n?`<p class="dim">Question ${t+1} of ${n}</p><h2><span class="gold">${name(o[t])}</span> asks <span class="gold">${name(o[(t+1)%n])}</span></h2>`:'<h2>Open questions: anyone can ask anyone</h2>'}<p class="dim small" style="margin-top:12px">Stuck? Ask:</p><p dir="rtl" lang="ar">${R.q}</p></div>
+  <button data-a="turn">Next question</button><div class="grow"></div><button class="main" data-a="vote">Ready to vote</button>${quit}`},
+vote(){const i=R.votes.length;return `<p class="dim c">Vote ${i+1} of ${S.players.length}</p><h2 class="c">${name(i)}, who's the imposter?</h2><p class="dim c">Vote in private, then pass the phone.</p>
   <div class="grid">${S.players.map((p,j)=>j===i?'':`<button data-a="sel" data-v="${j}" aria-pressed="${R.sel===j}" class="${R.sel===j?'on':''}" style="overflow-wrap:anywhere">${esc(p.n)}</button>`).join('')}</div>
-  <div class="grow"></div><button class="main" data-a="cast" ${R.sel===null?'disabled':''}>ثبّت صوتي</button>${quit}`},
+  <div class="grow"></div><button class="main" data-a="cast" ${R.sel===null?'disabled':''}>Confirm vote</button>${quit}`},
 result(){
-  const list=`<div class="box">${S.players.map((p,i)=>`<div class="score"><span>${esc(p.n)} صوّت على</span><span>${name(R.votes[i])}</span></div>`).join('')}</div>`;
-  if(R.chaos)return `<div class="c pop"><div class="em">🤯</div><h2>جولة الفوضى: الكل كان ضايع!</h2><p class="dim">ما كان في سالفة أصلاً. نقطة لكل واحد على التمثيل.</p></div>${list}<div class="grow"></div><button class="main" data-a="fin">النتيجة</button>`;
-  const who=R.imps.map(name).join(' و ');
-  return `<div class="c pop"><div class="em">${R.caught?'🚨':'😏'}</div><h2>${R.acc===null?'تعادلت الأصوات، ما انكشف حدا!':R.caught?`كشفتوه! ${name(R.acc)} ضايع بالطوشة`:`${name(R.acc)} بريء!`}</h2>${R.caught&&R.imps.length<2?'':`<p>${R.imps.length>1?'الضايعين':'الضايع'}: <b class="gold">${who}</b></p>`}</div>${list}<div class="grow"></div>
-  ${R.caught?`<button class="main" data-a="guess">فرصة أخيرة لـ ${name(R.acc)}</button>`:'<button class="main" data-a="fin">شو كانت السالفة؟</button>'}`},
-guess(){return `<h2 class="c">${name(R.acc)}، شو كانت السالفة؟</h2><p class="dim c">${R.alt?`كلمتك كانت "${esc(R.alt.w)}". شو كلمة الباقي؟`:'إذا حزرت، بتوخذ نقطة.'}</p>
+  const list=`<div class="box">${S.players.map((p,i)=>`<div class="score"><span><bdi>${esc(p.n)}</bdi> voted for</span><span>${name(R.votes[i])}</span></div>`).join('')}</div>`;
+  if(R.chaos)return `<div class="c pop"><div class="em">🤯</div><h2>Chaos round: you were all imposters!</h2><p class="dim">There was no word at all. One point each for the acting.</p></div>${list}<div class="grow"></div><button class="main" data-a="fin">See scores</button>`;
+  const who=R.imps.map(name).join(' & ');
+  return `<div class="c pop"><div class="em">${R.caught?'🚨':'😏'}</div><h2>${R.acc===null?'It\'s a tie, nobody gets caught!':R.caught?`Caught! ${name(R.acc)} was lost in the tosheh`:`${name(R.acc)} is innocent!`}</h2>${R.caught&&R.imps.length<2?'':`<p>${R.imps.length>1?'Imposters':'Imposter'}: <b class="gold">${who}</b></p>`}</div>${list}<div class="grow"></div>
+  ${R.caught?`<button class="main" data-a="guess">Last chance for ${name(R.acc)}</button>`:'<button class="main" data-a="fin">What was the word?</button>'}`},
+guess(){return `<h2 class="c">${name(R.acc)}, what was the word?</h2><p class="dim c">${R.alt?`Your word was <bdi>${esc(R.alt.w)}</bdi>. What did the others have?`:'Guess right and you get a point.'}</p>
   <div class="grid">${R.opts.map((o,i)=>`<button class="pick" data-a="ans" data-v="${i}">${pic(o)}<span>${esc(o.w)}</span></button>`).join('')}</div>`},
 end(){const s=S.players.map((p,i)=>({p,g:R.gain[i]})).sort((a,b)=>b.p.s-a.p.s);
-  return `${R.caught?`<h2 class="c ${R.right?'good':''}">${R.right?`${name(R.acc)} حزرها!`:`${name(R.acc)} ما حزرها`}</h2>`:''}
-  ${R.chaos?'':`<div class="card pop" style="height:auto">${pic(R.it)}<b>${esc(R.it.w)}</b>${R.alt?`<span>كلمة الضايع: ${esc(R.alt.w)}</span>`:''}</div>`}
-  ${S.dares?`<div class="box"><h3>الحكم على ${name(R.loser)}</h3><p>${R.dare}</p><button class="ghost small" data-a="dare">غيّر الحكم</button></div>`:''}
-  <div class="box"><h3>النقاط</h3>${s.map(x=>`<div class="score"><span>${esc(x.p.n)}</span><span>${x.g?`<span class="good small" dir="ltr">+${x.g}</span> `:''}<b>${x.p.s}</b></span></div>`).join('')}</div>
-  <div class="grow"></div><button class="main" data-a="start">جولة جديدة</button><button data-a="home">غيّر الإعدادات</button>`}
+  return `${R.caught?`<h2 class="c ${R.right?'good':''}">${R.right?`${name(R.acc)} got it!`:`${name(R.acc)} got it wrong`}</h2>`:''}
+  ${R.chaos?'':`<div class="card pop" style="height:auto">${pic(R.it)}<b>${esc(R.it.w)}</b>${R.alt?`<span>Imposter's word: <bdi>${esc(R.alt.w)}</bdi></span>`:''}</div>`}
+  ${S.dares?`<div class="box"><h3>Dare for ${name(R.loser)}</h3><p dir="rtl" lang="ar">${R.dare}</p><button class="ghost small" data-a="dare">Another dare</button></div>`:''}
+  <div class="box"><h3>Scores</h3>${s.map(x=>`<div class="score"><bdi>${esc(x.p.n)}</bdi><span>${x.g?`<span class="good small" dir="ltr">+${x.g}</span> `:''}<b>${x.p.s}</b></span></div>`).join('')}</div>
+  <div class="grow"></div><button class="main" data-a="start">New round</button><button data-a="home">Change settings</button>`}
 };
 let lastView='';
 function draw(){
@@ -277,23 +280,23 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.d
 app.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='addp'){const n=document.getElementById('pn').value.trim();
-    msg=!n?'':S.players.length>=12?'الحد الأقصى 12 لاعب.':S.players.some(p=>p.n===n)?'هالاسم موجود، ضيف لقب.':'';
+    msg=!n?'':S.players.length>=12?'12 players maximum.':S.players.some(p=>p.n===n)?'That name is taken, add a nickname.':'';
     if(n&&!msg){S.players.push({n,s:0});save()}draw();document.getElementById('pn').focus()}
   if(e.target.id==='addc'){const w=document.getElementById('cw').value.trim();
-    if(!w)msg='اكتب الكلمة أول.';
-    else if(S.custom.some(c=>c.w===w)||Object.keys(CATS).some(k=>CATS[k].w.some(x=>x[0]===w)))msg='هالكلمة موجودة.';
+    if(!w)msg='Type a word first.';
+    else if(S.custom.some(c=>c.w===w)||Object.keys(CATS).some(k=>CATS[k].w.some(x=>x[0]===w)))msg='That word is already in the game.';
     else{S.custom.push({w,img:pendingPhoto});if(!S.cats.includes('custom'))S.cats.push('custom');
-      if(save()){msg='';pendingPhoto=''}else{S.custom.pop();save();msg='ذاكرة المتصفح مليانة. احذف صورة وجرّب.'}}draw()}
+      if(save()){msg='';pendingPhoto=''}else{S.custom.pop();save();msg='Browser storage is full. Remove a photo and try again.'}}draw()}
 });
 app.addEventListener('change',e=>{
   if(e.target.id!=='cf'||!e.target.files[0])return;
   const lab=document.getElementById('cfl'),u=URL.createObjectURL(e.target.files[0]),im=new Image();
-  im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pendingPhoto=c.toDataURL('image/jpeg',.75);URL.revokeObjectURL(u);lab.textContent='✓ الصورة جاهزة'};
-  im.onerror=()=>{lab.textContent='ما زبطت الصورة، جرّب غيرها'};im.src=u;
+  im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pendingPhoto=c.toDataURL('image/jpeg',.75);URL.revokeObjectURL(u);lab.textContent='✓ Photo ready'};
+  im.onerror=()=>{lab.textContent='That photo did not work, try another'};im.src=u;
 });
-/* البطاقة بتبين بس طول ما الإصبع على الزر */
+/* The card shows only while the button is held */
 function show(){if(view!=='reveal'||held)return;held=true;const c=cardFor(R.i),d=document.getElementById('card');d.classList.remove('back');d.innerHTML=pic(c.it)+`<b>${esc(c.t)}</b><span>${esc(c.s)}</span>`;}
-function hide(){if(!held)return;held=false;if(view!=='reveal')return;const d=document.getElementById('card');d.classList.add('back');d.innerHTML=`<span>بطاقة ${name(R.i)}</span>`;R.seen=true;document.getElementById('np').disabled=false}
+function hide(){if(!held)return;held=false;if(view!=='reveal')return;const d=document.getElementById('card');d.classList.add('back');d.innerHTML=`<span>${name(R.i)}'s card</span>`;R.seen=true;document.getElementById('np').disabled=false}
 app.addEventListener('pointerdown',e=>{if(e.target.id==='hold'){e.preventDefault();show()}});
 ['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,hide));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
